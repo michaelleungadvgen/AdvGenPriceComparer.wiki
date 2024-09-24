@@ -1,6 +1,4 @@
-Here’s a structure for your GitHub project wiki page explaining the file formats:
 
----
 
 # File Formats for Price Tracking Project
 
