@@ -27,7 +27,3 @@ Clients can be mobile applications, Windows applications, or web applications. T
 - Fetches server details from the Discovery Server.
 - Sends queries to the Query Server for retrieving price data.
 - Displays pricing information to users in an intuitive interface.
-
----
-
-This structure provides an organized overview of how the different components of your system interact with one another, helping developers and contributors understand the project's architecture.
