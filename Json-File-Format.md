@@ -25,7 +25,7 @@ The `Discovery.json` file is a list of servers actively sharing price informatio
         "description": "Community-hosted static price data for US region"
     }
 ]
-
+```
 ### Fields:
 - **`id`** (String, Required): A unique identifier for the server. This could be a UUID, a hash of its address, or a similar globally unique string.
 - **`type`** (String, Required): Defines the operational mode of the server. It can be one of two values:
