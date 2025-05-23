@@ -30,7 +30,7 @@ The `Discovery.json` file is a list of servers actively sharing price informatio
 - **`id`** (String, Required): A unique identifier for the server. This could be a UUID, a hash of its address, or a similar globally unique string.
 - **`type`** (String, Required): Defines the operational mode of the server. It can be one of two values:
     - **`"full_peer"`**: Indicates a server running the full AdvGenPriceComparer server software, participating in the P2P network, and capable of actively discovering other peers via the Distributed Hash Table (DHT). These servers maintain real-time connections and exchange data dynamically.
-    - **`"static_peer"`**: Indicates a server hosting `price.json` (and potentially its own `Discovery.json` or `servers.json`) on a static web server. These peers provide data via simple HTTP GET requests and do not actively participate in real-time P2P discovery.
+    - **`"static_peer"`**: Indicates a server hosting `records.json` (and potentially its own `Discovery.json` or `servers.json`) on a static web server. These peers provide data via simple HTTP GET requests and do not actively participate in real-time P2P discovery.
 - **`address`** (String, Required): The base URL or network address where the client or another server can access information from this peer.
     - For `full_peer` types, this is the endpoint for their API or P2P connection.
     - For `static_peer` types, this is the base URL where `price.json` (e.g., `https://staticdata.mywebsite.com/prices/price-{timestamp}.json`) and potentially other related files are hosted.
