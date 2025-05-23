@@ -101,8 +101,25 @@ The `Goods.json` file contains detailed information about the products being tra
 - **description**: A brief description of the product.
 
 ---
+## 4. **records.json**
+The `records.json` file serves as a manifest or index of available `price-{timestamp}.json` files hosted by a particular **`static_peer`**. This allows clients to efficiently discover all historical price data available from a given static source without having to guess file names.
 
-## 4. **price-{timestamp}.json**
+### Example Format:
+```json
+{
+    "generated_at": "2024-05-23T10:34:41Z",
+    "price_records": [
+        "price-2024-09-23T12-00-00Z.json",
+        "price-2024-09-22T10-30-00Z.json",
+        "price-2024-09-21T08-00-00Z.json"
+    ]
+}
+```
+### Fields:
+- **`generated_at`**: (String, Required) A timestamp (ISO 8601 format) indicating when this `records.json` file itself was last generated or updated.
+- **`price_records`**: (Array of Strings, Required) A list of filenames (relative to the `address` of the `static_peer` in `Discovery.json`) for all available `price-{timestamp}.json` files.
+
+## 5. **price-{timestamp}.json**
 The `price-{timestamp}.json` file contains the actual price information of products, along with the time the price was recorded.
 
 ### Example Format:
