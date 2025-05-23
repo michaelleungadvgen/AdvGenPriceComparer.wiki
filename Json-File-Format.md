@@ -3,28 +3,41 @@
 # File Formats for Price Tracking Project
 
 ## 1. **Discovery.json**
-The `Discovery.json` file is a list of servers that are actively sharing price information. It serves as a decentralized way to discover servers in the peer-to-peer network.
+The `Discovery.json` file is a list of servers actively sharing price information. It serves as a decentralized way to discover servers in the peer-to-peer network. This file is crucial for clients and other servers to locate and connect with peers, whether they're running a full P2P node or simply hosting static price data.
 
 ### Example Format:
 ```json
 [
     {
-        "server": "http://server1.example.com",
+        "id": "fullpeer-server-au-001",
+        "type": "full_peer",
+        "address": "[https://fullpeer1.example.com](https://fullpeer1.example.com)",
         "location": "Australia",
-        "lastUpdated": "2024-09-23T12:00:00Z"
+        "last_seen": "2024-09-23T12:00:00Z",
+        "description": "Primary full P2P node in Brisbane"
     },
     {
-        "server": "http://server2.example.com",
+        "id": "static-data-us-west-001",
+        "type": "static_peer",
+        "address": "[https://staticdata.us-west.com/prices/](https://staticdata.us-west.com/prices/)",
         "location": "USA",
-        "lastUpdated": "2024-09-22T10:30:00Z"
+        "last_updated": "2024-09-22T10:30:00Z",
+        "description": "Community-hosted static price data for US region"
     }
 ]
-```
 
 ### Fields:
-- **server**: The server URL sharing the price information.
-- **location**: The geographical location of the server.
-- **lastUpdated**: The last time the server information was updated.
+- **`id`** (String, Required): A unique identifier for the server. This could be a UUID, a hash of its address, or a similar globally unique string.
+- **`type`** (String, Required): Defines the operational mode of the server. It can be one of two values:
+    - **`"full_peer"`**: Indicates a server running the full AdvGenPriceComparer server software, participating in the P2P network, and capable of actively discovering other peers via the Distributed Hash Table (DHT). These servers maintain real-time connections and exchange data dynamically.
+    - **`"static_peer"`**: Indicates a server hosting `price.json` (and potentially its own `Discovery.json` or `servers.json`) on a static web server. These peers provide data via simple HTTP GET requests and do not actively participate in real-time P2P discovery.
+- **`address`** (String, Required): The base URL or network address where the client or another server can access information from this peer.
+    - For `full_peer` types, this is the endpoint for their API or P2P connection.
+    - For `static_peer` types, this is the base URL where `price.json` (e.g., `https://staticdata.mywebsite.com/prices/price-{timestamp}.json`) and potentially other related files are hosted.
+- **`location`** (String, Optional): The geographical location of the server, which can assist clients in finding geographically relevant data.
+- **`last_seen`** (String, Optional for `full_peer`): A timestamp (ISO 8601 format, e.g., `YYYY-MM-DDTHH:MM:SSZ`) indicating the last time this `full_peer` was actively detected or communicated with by another peer. This helps in identifying active nodes.
+- **`last_updated`** (String, Optional for `static_peer`): A timestamp (ISO 8601 format) indicating the last time the `price.json` (or other relevant data) on this `static_peer` was updated. This helps clients determine data freshness.
+- **`description`** (String, Optional): A human-readable description of the server, its purpose, or the entity hosting it.
 
 ---
 
